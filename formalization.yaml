@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Walecki's decompositions of complete graphs into Hamiltonian cycles and paths"
+  description: >-
+    A Lean 4 / Mathlib proof of Walecki's theorem: for every m, the complete graph on 2m + 1
+    vertices is the edge-disjoint union of m Hamiltonian cycles (hamiltonian_cycles_odd), and the
+    complete graph on 2m vertices is the edge-disjoint union of m Hamiltonian paths
+    (hamiltonian_paths_even). Both are stated for an arbitrary finite vertex type of the given
+    cardinality, with Mathlib's Walk.IsHamiltonianCycle and Walk.IsHamiltonian, pairwise disjoint
+    edge lists, and every edge of the complete graph on some cycle (path). The proof is Walecki's
+    zig-zag construction: on ZMod (2m) the paths i, i+1, i−1, i+2, i−2, …, i+m (0 ≤ i < m) are
+    Hamiltonian; an edge {x, y} of the i-th path has x + y ∈ {2i, 2i+1}, which makes the paths
+    edge-disjoint, and m (2m − 1) = C(2m, 2) shows that they cover all edges; closing each path
+    through a new vertex gives the cycles. Two statements; no definitions beyond Mathlib's.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C45"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Récréations mathématiques, tome II"
+    authors:
+      - "Édouard Lucas"
+    type: "book"
+    location: "Gauthier-Villars, Paris, 1883: the decomposition of the complete graph into Hamiltonian cycles, credited by Lucas to Walecki"
+    relationship: "formalizes"
+    note: >-
+      The classical source of the construction (zig-zag Hamiltonian paths rotated around a
+      circle, closed through a central vertex). The formalization uses its own arithmetic
+      argument (sums of endpoints and a count of edges) for disjointness and covering.
+    license: "public domain"
+    author_endorsement: "n/a"
+  - title: "The wonderful Walecki construction"
+    authors:
+      - "Brian Alspach"
+    type: "paper"
+    location: "Bulletin of the Institute of Combinatorics and its Applications 52 (2008), 7–20"
+    relationship: "background"
+    note: "A survey of Walecki's construction and its uses."
+    license: "all rights reserved"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    The decompositions of K_{2m+1} into m Hamiltonian cycles and of K_{2m} into m Hamiltonian
+    paths. Not formalized: the decomposition of K_{2m} into m − 1 Hamiltonian cycles and a perfect
+    matching, and the explicit 1-factorizations derived from the construction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (directory Walecki/), the Challenge/Solution pair and the
+        packaging under the author's direction, checked with lean, #print axioms and a comparison
+        of the elaborated Challenge and Solution statements (pp.all) (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author; the Lean development is AI-written under the
+    author's direction and mechanically verified: no sorry, axioms limited to propext,
+    Classical.choice and Quot.sound, identical elaborated statements in the Challenge and the
+    Solution.
+
+fidelity:
+  divergences: >-
+    The complete graph is (⊤ : SimpleGraph V) for an arbitrary finite type V of cardinality 2m + 1
+    (resp. 2m); cycles are closed walks with Walk.IsHamiltonianCycle, all based at one vertex;
+    edge-disjointness is stated for the edge lists of the walks. For m = 0 the statements are the
+    trivial ones (no cycles or paths, no edges).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements against the classical theorem and on the smallest cases (K_3: one triangle;
+    K_5: two 5-cycles; K_2 and K_4: one and two Hamiltonian paths; edge counts m (2m+1) and
+    m (2m − 1)). No independent human review has been performed. The result is classical; no
+    mathematical novelty is claimed.
+
+alignment:
+  namespace: "WaleckiDecomposition"
+  statements:
+    - {source: "Walecki (Lucas 1883): K_{2m+1} decomposes into m Hamiltonian cycles", lean: "WaleckiDecomposition.hamiltonian_cycles_odd", module: "WaleckiChallenge", status: "proved"}
+    - {source: "Walecki: K_{2m} decomposes into m Hamiltonian paths", lean: "WaleckiDecomposition.hamiltonian_paths_even", module: "WaleckiChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

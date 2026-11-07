@@ -1,0 +1,15 @@
+{
+  "challenge_module": "WaleckiChallenge",
+  "solution_module": "WaleckiSolution",
+  "theorem_names": [
+    "WaleckiDecomposition.hamiltonian_cycles_odd",
+    "WaleckiDecomposition.hamiltonian_paths_even"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
